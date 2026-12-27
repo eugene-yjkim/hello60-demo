@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello60 | 60세의 나와 통화하기</title>
+<meta name="description" content="지금의 습관이 만든 60세의 나를 만나 이야기해 보세요.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <button id="home" class="brand" type="button">Hello60</button>
+  <p>AI가 만든 가상의 대화예요. 투자 권유가 아니에요.</p>
+</header>
+
+<main>
+  <section id="step-form" aria-labelledby="form-title">
+    <div class="intro">
+      <h1 id="form-title" tabindex="-1">60살의 내가 <br>전화를 받는다면</h1>
+      <p>지금의 숫자를 알려주면 60살의 나를 연결해 드려요. 입력한 내용은 우리 서버에 저장하지 않고, 통화할 때만 AI에게 전달돼요(대화는 Claude, 목소리는 OpenAI).</p>
+    </div>
+    <form id="life-form" novalidate>
+      <div class="field"><label for="age">나이</label>
+        <span class="input"><input id="age" name="age" type="number" inputmode="numeric" min="19" max="59" value="28" required><i>세</i></span></div>
+      <div class="field"><label for="income">한 달 소득</label>
+        <span class="input"><input id="income" name="income" type="number" inputmode="numeric" min="0" max="1000000" value="300" required><i>만 원</i></span></div>
+      <div class="field"><label for="saving">한 달 저축</label>
+        <span class="input"><input id="saving" name="saving" type="number" inputmode="numeric" min="0" max="1000000" value="50" required><i>만 원</i></span></div>
+      <div class="field"><label for="savings_balance">지금까지 모은 돈</label>
+        <span class="input"><input id="savings_balance" name="savings_balance" type="number" inputmode="numeric" min="0" max="1000000" value="1000" required><i>만 원</i></span></div>
+      <div class="field"><label for="pension_balance">퇴직연금 잔액 <small>모르면 0</small></label>
+        <span class="input"><input id="pension_balance" name="pension_balance" type="number" inputmode="numeric" min="0" max="1000000" value="300" required><i>만 원</i></span></div>
+      <fieldset class="field"><legend>퇴직연금은 지금</legend>
+        <div class="choices">
+          <label><input type="radio" name="pension_allocation" value="deposit" checked><span>예금형 / 모름</span></label>
+          <label><input type="radio" name="pension_allocation" value="invested"><span>투자형</span></label>
+        </div></fieldset>
+      <div class="photo">
+        <div class="field"><label for="photo">내 사진 <small>선택</small></label>
+          <span class="pick"><img id="photo-preview" alt="고른 사진 미리보기" hidden>
+            <label for="photo" class="file" id="photo-label">사진 고르기</label>
+            <button id="photo-clear" type="button" hidden>빼기</button></span>
+          <input id="photo" class="sr" type="file" accept="image/*"></div>
+        <p class="hint" id="photo-hint">고르면 60살이 된 내 얼굴과 통화해요. 정면 사진이 좋아요.</p>
+        <label class="consent" id="consent-row" hidden><input id="consent" type="checkbox">
+          <span>본인 사진이고, 얼굴을 바꾸기 위해 OpenAI(미국 회사)로 보내는 데 동의해요. 우리 서버에는 저장하지 않지만 OpenAI는 부정 사용 확인용으로 최대 30일 보관할 수 있고, 안전 검사에 걸린 사진은 따로 보관할 수 있어요.</span></label>
+      </div>
+      <p id="form-error" class="error" role="alert"></p>
+      <button class="primary" type="submit">60살의 나 만나기</button>
+    </form>
+  </section>
+
+  <section id="step-compare" aria-labelledby="compare-title" hidden>
+    <h1 id="compare-title" tabindex="-1">60살의 나는 두 명이에요</h1>
+    <div id="photo-status" hidden><p role="status" id="photo-message"></p>
+      <button id="photo-retry" type="button" hidden>다시 그리기</button></div>
+    <div class="lives">
+      <article class="life as_is">
+        <div class="stage">
+          <div class="portrait" data-portrait="as_is"></div>
+          <span class="tag">AI가 상상한 모습</span>
+          <div class="caption"><h2>지금 그대로 살아온 나</h2>
+            <p class="amount"><span class="sr">60세 자산</span><b data-out="as_is.base.real_text"></b></p></div>
+        </div>
+        <p>90세까지 한 달 <b data-out="as_is.base.monthly_text"></b></p>
+        <div class="range" data-range="as_is"><span></span><i></i></div>
+        <p class="range-text"><span data-out="as_is.low.real_text"></span> ~ <span data-out="as_is.high.real_text"></span></p>
+        <button class="call" data-call="as_is" type="button">이 나에게 전화하기</button>
+      </article>
+      <article class="life changed">
+        <div class="stage">
+          <div class="portrait" data-portrait="changed"></div>
+          <span class="tag">AI가 상상한 모습</span>
+          <div class="caption"><h2>작은 변화를 이어온 나</h2>
+            <p class="amount"><span class="sr">60세 자산</span><b data-out="changed.base.real_text"></b></p></div>
+        </div>
+        <p>90세까지 한 달 <b data-out="changed.base.monthly_text"></b></p>
+        <div class="range" data-range="changed"><span></span><i></i></div>
+        <p class="range-text"><span data-out="changed.low.real_text"></span> ~ <span data-out="changed.high.real_text"></span></p>
+        <button class="call" data-call="changed" type="button">이 나에게 전화하기</button>
+      </article>
+    </div>
+    <div class="change">
+      <h2>어떤 변화를 이어갈까요?</h2>
+      <label for="extra">매달 <output id="extra-out" for="extra">10만 원</output> 더 저축</label>
+      <input id="extra" type="range" min="0" max="50" step="5" value="10">
+      <label class="switch" id="switch-row"><input id="switch" type="checkbox" checked><span>퇴직연금을 투자형으로 바꾸기</span></label>
+      <p id="compare-error" class="error" role="alert"></p>
+    </div>
+    <p class="fine" id="assumptions"></p>
+  </section>
+
+  <section id="step-chat" aria-labelledby="chat-title" hidden>
+    <div class="stage">
+      <div class="portrait" id="chat-portrait"></div>
+      <div class="call-tools"><button id="back" type="button" aria-label="두 명의 나로 돌아가기">←</button>
+        <button id="swap" type="button">다른 나와 통화</button></div>
+      <span class="tag">AI가 상상한 모습</span>
+      <div class="caption"><h1 id="chat-title" tabindex="-1"></h1><p id="chat-sub"></p></div>
+    </div>
+    <div class="talk">
+      <div class="voice"><label for="voice">목소리</label>
+        <select id="voice"><option value="high">높은 목소리</option><option value="low">낮은 목소리</option><option value="off">끄기</option></select>
+        <span>AI가 만든 목소리예요</span></div>
+    <div id="log" role="log" aria-live="polite"></div>
+    <div id="ideas" aria-label="이런 걸 물어볼 수 있어요"></div>
+    <p id="chat-error" class="error" role="alert"></p>
+    <form id="chat-form">
+      <label class="sr" for="text">60살의 나에게 할 말</label>
+      <input id="text" maxlength="500" autocomplete="off" placeholder="60살의 나에게 물어보기">
+      <button class="primary" type="submit">보내기</button>
+    </form>
+    </div>
+  </section>
+</main>
+<script src="/static/landmarks.js" defer></script>
+<script src="/static/living.js" defer></script>
+<script src="/static/voice.js" defer></script>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
